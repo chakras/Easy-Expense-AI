@@ -1,0 +1,160 @@
+<%- include('layout', { body: `
+<!-- Welcome Banner -->
+<div class="welcome-banner mb-4">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h2 class="fw-bold mb-1" style="font-family: 'Space Grotesk', sans-serif;">
+        Welcome back, ${user?.name || 'User'} 👋
+      </h2>
+      <p class="text-muted mb-0">Manage your travel expenses with AI-powered intelligence.</p>
+    </div>
+    <div class="col-md-4 text-end d-none d-md-block">
+      <img src="/images/dashboard-stats.svg" alt="Stats" class="img-fluid" style="max-height: 80px; opacity: 0.8;">
+    </div>
+  </div>
+</div>
+
+<!-- Quick Action Cards -->
+<div class="row g-4 mb-5 justify-content-center">
+  <div class="col-md-6">
+    <div class="card action-card border-0 h-100 action-card-upload">
+      <div class="card-body text-center p-4">
+        <div class="action-icon action-icon-blue mb-3">
+          <i class="bi bi-cloud-upload"></i>
+        </div>
+        <h5 class="card-title fw-bold">Upload Receipts</h5>
+        <p class="card-text text-muted small">Upload images or PDFs — our AI agents will extract, classify, and organize everything automatically.</p>
+        <a href="/upload" class="btn btn-gradient-primary px-4">
+          <i class="bi bi-plus-lg me-1"></i>Upload Now
+        </a>
+      </div>
+      <div class="card-footer border-0 bg-transparent text-center py-2">
+        <small class="text-muted"><i class="bi bi-robot me-1"></i>3 AI Agents • Auto-extract</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRM Verification Card -->
+<div class="row g-4 mb-5">
+  <div class="col-md-6 mx-auto">
+    <div class="card action-card border-0 h-100" style="border-left: 4px solid #0dcaf0 !important;">
+      <div class="card-body text-center p-4">
+        <div class="action-icon mb-3" style="background: rgba(13,202,240,0.1); color: #0dcaf0;">
+          <i class="bi bi-database-check"></i>
+        </div>
+        <h5 class="card-title fw-bold">CRM Verification</h5>
+        <p class="card-text text-muted small">Match uploaded receipt data against CRM database records. Verify by User Name, Expense Type, and Amount.</p>
+        <a href="/crm-verify" class="btn btn-outline-info px-4">
+          <i class="bi bi-shield-check me-1"></i>Verify CRM
+        </a>
+      </div>
+      <div class="card-footer border-0 bg-transparent text-center py-2">
+        <small class="text-muted"><i class="bi bi-database me-1"></i>Azure SQL • dbo.CRM</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI Agent Pipeline Showcase -->
+<div class="card glass-card-light border-0 mb-4">
+  <div class="card-body p-4">
+    <div class="row align-items-center">
+      <div class="col-md-5">
+        <img src="/images/agent-pipeline.svg" alt="Agent Pipeline" class="img-fluid">
+      </div>
+      <div class="col-md-7">
+        <h5 class="fw-bold mb-3" style="font-family: 'Space Grotesk', sans-serif;">
+          <i class="bi bi-stars text-warning me-2"></i>Multi-Agent AI Pipeline
+        </h5>
+        <p class="text-muted small mb-3">Your receipts pass through 4 specialized Semantic Kernel agents for intelligent processing:</p>
+        <div class="row g-2">
+          <div class="col-sm-3">
+            <div class="mini-agent-card">
+              <div class="mini-agent-icon" style="background: rgba(102,126,234,0.1); color: #667eea;">
+                <i class="bi bi-eye"></i>
+              </div>
+              <div>
+                <strong class="small">OCR Agent</strong>
+                <div class="text-muted" style="font-size: 0.7rem;">Reads receipts</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="mini-agent-card">
+              <div class="mini-agent-icon" style="background: rgba(240,147,251,0.1); color: #f093fb;">
+                <i class="bi bi-tags"></i>
+              </div>
+              <div>
+                <strong class="small">Classification</strong>
+                <div class="text-muted" style="font-size: 0.7rem;">Categorizes type</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="mini-agent-card">
+              <div class="mini-agent-icon" style="background: rgba(253,126,20,0.1); color: #fd7e14;">
+                <i class="bi bi-calculator"></i>
+              </div>
+              <div>
+                <strong class="small">Cost Analysis</strong>
+                <div class="text-muted" style="font-size: 0.7rem;">Verifies totals</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="mini-agent-card">
+              <div class="mini-agent-icon" style="background: rgba(67,233,123,0.1); color: #43e97b;">
+                <i class="bi bi-database"></i>
+              </div>
+              <div>
+                <strong class="small">CRM Agent</strong>
+                <div class="text-muted" style="font-size: 0.7rem;">Builds report</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Supported Expense Types -->
+<div class="card glass-card-light border-0">
+  <div class="card-header bg-transparent border-0 pt-4 px-4">
+    <h5 class="fw-bold mb-0"><i class="bi bi-grid me-2 text-primary"></i>Supported Expense Types</h5>
+  </div>
+  <div class="card-body px-4 pb-4">
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-3">
+        <div class="expense-showcase-card">
+          <span class="fs-1 d-block mb-2">🍽️</span>
+          <strong>Meals & Dining</strong>
+          <small class="text-muted d-block">Restaurant receipts, food purchases</small>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="expense-showcase-card">
+          <span class="fs-1 d-block mb-2">🏨</span>
+          <strong>Hotel & Lodging</strong>
+          <small class="text-muted d-block">Hotel bills, accommodation invoices</small>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="expense-showcase-card">
+          <span class="fs-1 d-block mb-2">🚗</span>
+          <strong>Car Rental</strong>
+          <small class="text-muted d-block">Rental car invoices and receipts</small>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="expense-showcase-card">
+          <span class="fs-1 d-block mb-2">✈️</span>
+          <strong>Flights & Airfare</strong>
+          <small class="text-muted d-block">Airline tickets, boarding passes</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+` }) %>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5576c"/>
+      <stop offset="100%" stop-color="#ff8a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg3)" opacity="0.1"/>
+  
+  <!-- Speedometer gauge -->
+  <g transform="translate(200,140)">
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#eee" stroke-width="10"/>
+    <!-- Filled arc (dasharray trick for ~70% fill) -->
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#f5576c" stroke-width="10" 
+            stroke-dasharray="308 440" stroke-dashoffset="110" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="0" cy="0" r="55" fill="white" opacity="0.9"/>
+    
+    <!-- Center text -->
+    <text x="0" y="-8" text-anchor="middle" fill="#f5576c" font-size="28" font-weight="700" font-family="sans-serif">3</text>
+    <text x="0" y="12" text-anchor="middle" fill="#999" font-size="11" font-family="sans-serif">reports</text>
+  </g>
+  
+  <!-- Side stat cards -->
+  <g transform="translate(40,60)">
+    <rect x="0" y="0" width="70" height="50" rx="10" fill="white" stroke="#f5576c" stroke-width="1.5"/>
+    <text x="35" y="25" text-anchor="middle" fill="#f5576c" font-size="18" font-weight="700" font-family="sans-serif">12</text>
+    <text x="35" y="40" text-anchor="middle" fill="#999" font-size="9" font-family="sans-serif">receipts</text>
+  </g>
+  
+  <g transform="translate(290,60)">
+    <rect x="0" y="0" width="70" height="50" rx="10" fill="white" stroke="#ff8a5c" stroke-width="1.5"/>
+    <text x="35" y="25" text-anchor="middle" fill="#ff8a5c" font-size="18" font-weight="700" font-family="sans-serif">$2.4k</text>
+    <text x="35" y="40" text-anchor="middle" fill="#999" font-size="9" font-family="sans-serif">total</text>
+  </g>
+  
+  <!-- Bottom action cards -->
+  <g transform="translate(55,230)">
+    <rect x="0" y="0" width="90" height="40" rx="8" fill="#f5576c" opacity="0.1"/>
+    <text x="45" y="16" text-anchor="middle" fill="#f5576c" font-size="14" font-family="sans-serif">🍽️ 🏨</text>
+    <text x="45" y="32" text-anchor="middle" fill="#f5576c" font-size="9" font-weight="500" font-family="sans-serif">Categories</text>
+  </g>
+  <g transform="translate(160,230)">
+    <rect x="0" y="0" width="90" height="40" rx="8" fill="#ff8a5c" opacity="0.1"/>
+    <text x="45" y="16" text-anchor="middle" fill="#ff8a5c" font-size="14" font-family="sans-serif">🚗 ✈️</text>
+    <text x="45" y="32" text-anchor="middle" fill="#ff8a5c" font-size="9" font-weight="500" font-family="sans-serif">Travel</text>
+  </g>
+  <g transform="translate(265,230)">
+    <rect x="0" y="0" width="90" height="40" rx="8" fill="#43e97b" opacity="0.1"/>
+    <text x="45" y="16" text-anchor="middle" fill="#43e97b" font-size="14" font-family="sans-serif">🤖</text>
+    <text x="45" y="32" text-anchor="middle" fill="#43e97b" font-size="9" font-weight="500" font-family="sans-serif">AI Agents</text>
+  </g>
+</svg>

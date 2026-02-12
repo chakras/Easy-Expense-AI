@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg2)" opacity="0.12"/>
+  
+  <!-- Three agent circles connected -->
+  <g transform="translate(80,120)">
+    <circle cx="0" cy="0" r="40" fill="#667eea" opacity="0.15"/>
+    <circle cx="0" cy="0" r="30" fill="white" stroke="#667eea" stroke-width="2.5"/>
+    <!-- Eye icon = OCR -->
+    <ellipse cx="0" cy="-2" rx="14" ry="10" fill="none" stroke="#667eea" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="5" fill="#667eea"/>
+    <text x="0" y="50" text-anchor="middle" fill="#667eea" font-size="11" font-weight="600" font-family="sans-serif">OCR</text>
+  </g>
+  
+  <!-- Arrow 1 -->
+  <line x1="125" y1="120" x2="165" y2="120" stroke="#764ba2" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <polygon points="165,115 175,120 165,125" fill="#764ba2"/>
+  
+  <g transform="translate(210,120)">
+    <circle cx="0" cy="0" r="40" fill="#f093fb" opacity="0.15"/>
+    <circle cx="0" cy="0" r="30" fill="white" stroke="#f093fb" stroke-width="2.5"/>
+    <!-- Tag icon = Classification -->
+    <path d="M-8,-10 L5,-10 L12,-3 L12,3 L5,10 L-8,10 Z" fill="none" stroke="#f093fb" stroke-width="2"/>
+    <circle cx="-2" cy="-3" r="2.5" fill="#f093fb"/>
+    <text x="0" y="50" text-anchor="middle" fill="#f093fb" font-size="11" font-weight="600" font-family="sans-serif">Classify</text>
+  </g>
+  
+  <!-- Arrow 2 -->
+  <line x1="255" y1="120" x2="295" y2="120" stroke="#764ba2" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <polygon points="295,115 305,120 295,125" fill="#764ba2"/>
+  
+  <g transform="translate(340,120)">
+    <circle cx="0" cy="0" r="40" fill="#43e97b" opacity="0.15"/>
+    <circle cx="0" cy="0" r="30" fill="white" stroke="#43e97b" stroke-width="2.5"/>
+    <!-- Database icon = CRM -->
+    <ellipse cx="0" cy="-8" rx="12" ry="5" fill="none" stroke="#43e97b" stroke-width="2"/>
+    <path d="M-12,-8 L-12,8" stroke="#43e97b" stroke-width="2"/>
+    <path d="M12,-8 L12,8" stroke="#43e97b" stroke-width="2"/>
+    <ellipse cx="0" cy="8" rx="12" ry="5" fill="none" stroke="#43e97b" stroke-width="2"/>
+    <text x="0" y="50" text-anchor="middle" fill="#43e97b" font-size="11" font-weight="600" font-family="sans-serif">CRM</text>
+  </g>
+  
+  <!-- Semantic Kernel label -->
+  <rect x="100" y="210" width="200" height="30" rx="15" fill="#667eea" opacity="0.1"/>
+  <text x="200" y="230" text-anchor="middle" fill="#667eea" font-size="12" font-weight="600" font-family="sans-serif">Semantic Kernel Agents</text>
+  
+  <!-- Sparkles -->
+  <circle cx="50" cy="60" r="3" fill="#667eea" opacity="0.4"/>
+  <circle cx="350" cy="50" r="2.5" fill="#43e97b" opacity="0.4"/>
+  <circle cx="200" cy="40" r="2" fill="#f093fb" opacity="0.5"/>
+  <circle cx="130" cy="230" r="2" fill="#764ba2" opacity="0.3"/>
+  <circle cx="300" cy="240" r="2.5" fill="#667eea" opacity="0.3"/>
+</svg>

@@ -1,0 +1,62 @@
+<%- include('layout', { body: `
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6 text-center">
+    <div class="card glass-card-light border-0 overflow-hidden">
+      <!-- Success Banner -->
+      <div class="success-banner py-5">
+        <div class="success-checkmark mb-3">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h2 class="fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif;">Report Finalized!</h2>
+        <p class="text-white opacity-75">Your expense report is ready.</p>
+      </div>
+
+      <div class="card-body p-4">
+        <h5 class="fw-bold mb-3">"${reportName}"</h5>
+
+        <!-- Report Summary -->
+        <div class="row g-3 mb-4">
+          <div class="col-4">
+            <div class="stat-card p-3">
+              <div class="stat-value text-primary">${report.itemCount}</div>
+              <div class="stat-label">Items</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="stat-card p-3">
+              <div class="stat-value text-success">${report.currency} ${report.totalAmount}</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="stat-card p-3">
+              <div class="stat-value text-info"><i class="bi bi-check-circle"></i></div>
+              <div class="stat-label">Finalized</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Line Items Breakdown -->
+        ${report.items && report.items.length > 0 ? '<div class="text-start mb-4"><h6 class="fw-semibold mb-2"><i class="bi bi-list-ul me-1"></i>Breakdown</h6><div class="table-responsive"><table class="table table-sm table-hover modern-table"><thead><tr><th class="small">Type</th><th class="small">Vendor</th><th class="small">Date</th><th class="small text-end">Amount</th></tr></thead><tbody>' + report.items.map(function(item) { var icon = item.billType === 'Hotel' ? '🏨' : item.billType === 'Airfare' ? '✈️' : item.billType === 'Car Rental' ? '🚗' : '🍽️'; return '<tr><td class="small">' + icon + ' ' + (item.billType || item.category) + '</td><td class="small">' + (item.vendor || '—') + '</td><td class="small">' + (item.date || '—') + '</td><td class="small text-end fw-semibold">$' + (item.amount || 0) + '</td></tr>'; }).join('') + '</tbody></table></div></div>' : ''}
+
+        <div class="alert alert-success-custom border-0 small mb-4">
+          <i class="bi bi-info-circle me-1"></i>
+          Report ID: <code>${report.reportId}</code>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-center">
+          <a href="/upload" class="btn btn-gradient-primary rounded-pill px-4">
+            <i class="bi bi-plus-lg me-1"></i>New Upload
+          </a>
+          <a href="/expenses/history" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-clock-history me-1"></i>View History
+          </a>
+          <a href="/expenses/dashboard" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-grid-1x2 me-1"></i>Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+` }) %>

@@ -1,0 +1,156 @@
+<%- include('layout', { body: `
+<div class="row mb-4">
+  <div class="col">
+    <div class="d-flex align-items-center gap-3">
+      <div class="page-icon page-icon-blue">
+        <i class="bi bi-cloud-upload"></i>
+      </div>
+      <div>
+        <h2 class="fw-bold mb-0" style="font-family: 'Space Grotesk', sans-serif;">Upload Receipts</h2>
+        <p class="text-muted mb-0">Drop your receipts and let the AI agents do the heavy lifting.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Upload Form -->
+  <div class="col-lg-8">
+    <div class="card glass-card-light border-0">
+      <div class="card-body p-4">
+        <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
+
+          <!-- Expense Category -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-tag me-1 text-primary"></i>Expense Category
+            </label>
+            <div class="row g-2">
+              <div class="col-6 col-md-3">
+                <input type="radio" class="btn-check" name="category" id="cat-meal" value="meal" checked>
+                <label class="btn category-btn w-100 py-3" for="cat-meal">
+                  <div class="fs-2 mb-1">🍽️</div>
+                  <small class="fw-medium">Meals</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input type="radio" class="btn-check" name="category" id="cat-hotel" value="hotel">
+                <label class="btn category-btn w-100 py-3" for="cat-hotel">
+                  <div class="fs-2 mb-1">🏨</div>
+                  <small class="fw-medium">Hotel</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input type="radio" class="btn-check" name="category" id="cat-car" value="car_rental">
+                <label class="btn category-btn w-100 py-3" for="cat-car">
+                  <div class="fs-2 mb-1">🚗</div>
+                  <small class="fw-medium">Car Rental</small>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <input type="radio" class="btn-check" name="category" id="cat-flight" value="flight">
+                <label class="btn category-btn w-100 py-3" for="cat-flight">
+                  <div class="fs-2 mb-1">✈️</div>
+                  <small class="fw-medium">Flights</small>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Drop Zone -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold">
+              <i class="bi bi-file-earmark-arrow-up me-1 text-primary"></i>Receipt Files
+            </label>
+            <div class="upload-dropzone" id="dropzone">
+              <input type="file" name="receipts" id="fileInput" multiple
+                     accept=".jpg,.jpeg,.png,.gif,.bmp,.tiff,.tif,.webp,.pdf"
+                     class="d-none">
+              <div class="text-center py-5" id="dropzoneContent">
+                <div class="dropzone-illustration mb-3">
+                  <img src="/images/upload-cloud.svg" alt="Upload" style="width: 120px; height: auto;" class="float-animation">
+                </div>
+                <h5 class="mt-2 fw-semibold">Drag & drop files here</h5>
+                <p class="text-muted mb-3">or click to browse your files</p>
+                <button type="button" class="btn btn-outline-primary rounded-pill px-4" data-browse>
+                  <i class="bi bi-folder2-open me-1"></i>Browse Files
+                </button>
+                <p class="text-muted small mt-3 mb-0">
+                  <i class="bi bi-info-circle me-1"></i>
+                  JPEG, PNG, TIFF, WebP, PDF &bull; Max 10 MB &bull; Up to 20 files
+                </p>
+              </div>
+            </div>
+            <!-- Selected Files Preview -->
+            <div id="filePreview" class="mt-3" style="display: none;">
+              <h6 class="fw-semibold"><i class="bi bi-files me-1"></i>Selected Files:</h6>
+              <div id="fileList"></div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-flex justify-content-between align-items-center">
+            <a href="/expenses/dashboard" class="btn btn-outline-secondary rounded-pill px-4">
+              <i class="bi bi-arrow-left me-1"></i>Dashboard
+            </a>
+            <button type="submit" class="btn btn-gradient-primary btn-lg rounded-pill px-5" id="submitBtn" disabled>
+              <i class="bi bi-stars me-2"></i>Upload & Run Agents
+              <span class="spinner-border spinner-border-sm ms-2 d-none" id="uploadSpinner"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Info -->
+  <div class="col-lg-4">
+    <!-- Agent Pipeline Card -->
+    <div class="card glass-card-light border-0 mb-3">
+      <div class="card-body p-3">
+        <h6 class="fw-bold mb-3"><i class="bi bi-robot me-1 text-primary"></i>AI Agent Pipeline</h6>
+        <div class="agent-flow">
+          <div class="agent-flow-step">
+            <div class="agent-flow-number">1</div>
+            <div class="agent-flow-content">
+              <strong class="small">OCR Agent</strong>
+              <div class="text-muted" style="font-size: 0.75rem;">Reads vendor, amount, date from receipt</div>
+            </div>
+          </div>
+          <div class="agent-flow-connector"></div>
+          <div class="agent-flow-step">
+            <div class="agent-flow-number agent-flow-number-amber">2</div>
+            <div class="agent-flow-content">
+              <strong class="small">Classification Agent</strong>
+              <div class="text-muted" style="font-size: 0.75rem;">Hotel, Airfare, or Car Rental</div>
+            </div>
+          </div>
+          <div class="agent-flow-connector"></div>
+          <div class="agent-flow-step">
+            <div class="agent-flow-number agent-flow-number-green">3</div>
+            <div class="agent-flow-content">
+              <strong class="small">CRM Agent</strong>
+              <div class="text-muted" style="font-size: 0.75rem;">Creates GUID ID &amp; tabular output</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips Card -->
+    <div class="card glass-card-light border-0 mb-3">
+      <div class="card-body p-3">
+        <h6 class="fw-bold"><i class="bi bi-lightbulb me-1 text-warning"></i>Pro Tips</h6>
+        <ul class="small text-muted mb-0 list-unstyled">
+          <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> Clear, well-lit photos work best</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> Include the full receipt in frame</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-success me-1"></i> PDF invoices give best accuracy</li>
+          <li><i class="bi bi-check2-circle text-success me-1"></i> Upload multiple files at once</li>
+        </ul>
+      </div>
+    </div>
+
+    ${pendingItems.length > 0 ? '<div class="card border-0 shadow-sm border-start border-4 border-warning"><div class="card-body p-3"><h6 class="fw-bold text-warning"><i class="bi bi-exclamation-triangle me-1"></i>Pending Items</h6><p class="small text-muted mb-2">You have <strong>' + pendingItems.length + '</strong> items pending review.</p><a href="/upload/review" class="btn btn-warning btn-sm w-100 rounded-pill">Review Now</a></div></div>' : ''}
+  </div>
+</div>
+` }) %>

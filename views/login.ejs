@@ -1,0 +1,107 @@
+<%- include('layout', { body: `
+<div class="row justify-content-center align-items-center min-vh-75">
+  <div class="col-lg-10">
+    <div class="card glass-card border-0 overflow-hidden">
+      <div class="row g-0">
+        <!-- Left: Hero illustration -->
+        <div class="col-md-6 d-none d-md-block position-relative hero-gradient">
+          <div class="p-5 d-flex flex-column justify-content-center h-100 text-white">
+            <img src="/images/hero-travel.svg" alt="Travel Expenses" class="img-fluid mb-4 float-animation" style="max-height: 250px;">
+            <h3 class="fw-bold mb-3">Smart Expense Management</h3>
+            <p class="opacity-75 mb-4">Upload receipts and let our AI agents handle the rest — OCR extraction, intelligent classification, and automated report creation.</p>
+            <div class="d-flex gap-3">
+              <div class="d-flex align-items-center">
+                <div class="pulse-dot me-2"></div>
+                <small class="opacity-75">3 AI Agents</small>
+              </div>
+              <div class="d-flex align-items-center">
+                <div class="pulse-dot pulse-dot-green me-2"></div>
+                <small class="opacity-75">Real-time OCR</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Sign-in form -->
+        <div class="col-md-6">
+          <div class="p-5 d-flex flex-column justify-content-center" style="min-height: 500px;">
+            <div class="text-center mb-4">
+              <div class="brand-icon-lg mx-auto mb-3">
+                <i class="bi bi-receipt-cutoff"></i>
+              </div>
+              <h2 class="fw-bold mb-1" style="font-family: 'Space Grotesk', sans-serif;">EasyExpenseAI</h2>
+              <p class="text-muted">Multi-Agent Expense Intelligence</p>
+            </div>
+
+            <!-- Expense type icons -->
+            <div class="row g-2 mb-4">
+              <div class="col-3">
+                <div class="expense-type-card text-center p-2">
+                  <div class="fs-3 mb-1">🍽️</div>
+                  <small class="text-muted d-block" style="font-size: 0.7rem;">Meals</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="expense-type-card text-center p-2">
+                  <div class="fs-3 mb-1">🏨</div>
+                  <small class="text-muted d-block" style="font-size: 0.7rem;">Hotels</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="expense-type-card text-center p-2">
+                  <div class="fs-3 mb-1">🚗</div>
+                  <small class="text-muted d-block" style="font-size: 0.7rem;">Car Rental</small>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="expense-type-card text-center p-2">
+                  <div class="fs-3 mb-1">✈️</div>
+                  <small class="text-muted d-block" style="font-size: 0.7rem;">Flights</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Agent pipeline mini-preview -->
+            <div class="agent-mini-pipeline mb-4">
+              <div class="d-flex align-items-center justify-content-center gap-1">
+                <span class="agent-chip agent-chip-ocr">🔍 OCR</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+                <span class="agent-chip agent-chip-classify">🏷️ Classify</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+                <span class="agent-chip agent-chip-crm">💾 CRM</span>
+              </div>
+              <p class="text-center text-muted small mt-2 mb-0">Powered by Semantic Kernel</p>
+            </div>
+
+            <!-- Sign in button -->
+            <a href="/auth/login" id="loginBtn" class="btn btn-gradient-primary btn-lg w-100 py-3 mb-3" onclick="showSigningIn(event)">
+              <i class="bi bi-microsoft me-2"></i>Sign in with Azure
+            </a>
+
+            <!-- Signing in state -->
+            <div id="loginPending" class="text-center" style="display:none;">
+              <a href="#" class="btn btn-gradient-primary btn-lg w-100 py-3 mb-3 disabled">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>Authenticating...
+              </a>
+            </div>
+
+            <p class="text-muted small text-center mb-2">
+              <i class="bi bi-shield-lock me-1"></i>Uses your Azure credentials (az login)
+            </p>
+            <p class="text-muted small text-center mb-0" style="font-size: 0.75rem;">
+              <i class="bi bi-terminal me-1"></i>Tip: Run <code>az login</code> in your terminal first for seamless sign-in
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+` }) %>
+
+<script>
+  function showSigningIn(e) {
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('loginPending').style.display = 'block';
+  }
+</script>

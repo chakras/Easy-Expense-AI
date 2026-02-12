@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | EasyExpenseAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container mt-3">
+    <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+      <% success.forEach(function(msg) { %>
+        <div class="alert alert-success-custom alert-dismissible fade show" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i><%= msg %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% }) %>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+      <% error.forEach(function(msg) { %>
+        <div class="alert alert-danger-custom alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i><%= msg %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <main class="container py-4">
+
+    <!-- Page Header -->
+    <div class="row mb-4">
+      <div class="col">
+        <div class="d-flex align-items-center gap-3">
+          <div class="page-icon" style="background:rgba(13,202,240,0.1);color:#0dcaf0;">
+            <i class="bi bi-database-check"></i>
+          </div>
+          <div>
+            <h2 class="fw-bold mb-0" style="font-family: 'Space Grotesk', sans-serif;">CRM Verification</h2>
+            <p class="text-muted mb-0">Match uploaded PDF receipts against CRM database entries for <strong><%= userName %></strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- VERIFICATION RESULT BANNER (shown only after running match)       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <% if (verificationResult) { %>
+
+      <% if (verificationResult.allMatched) { %>
+        <!-- ALL MATCHED -->
+        <div class="card border-0 mb-4 border-start border-4 border-success">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-1 text-center">
+                <div style="width:60px;height:60px;border-radius:50%;background:rgba(40,167,69,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;">
+                  <i class="bi bi-check-circle-fill text-success fs-2"></i>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-success mb-1">
+                  <i class="bi bi-patch-check-fill me-2"></i>CRM Data Matches the Files Uploaded!
+                </h4>
+                <p class="text-muted mb-0">
+                  All <%= verificationResult.matchCount %> record(s) in the CRM database match the uploaded receipt data.
+                  Status has been updated to <span class="badge bg-success">Uploaded</span>.
+                </p>
+              </div>
+              <div class="col-md-4 text-end">
+                <div class="d-flex justify-content-end gap-3">
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-primary"><%= verificationResult.matchCount %></div>
+                    <small class="text-muted">Matched</small>
+                  </div>
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-warning"><%= verificationResult.unmatchedCRM.length %></div>
+                    <small class="text-muted">Unmatched CRM</small>
+                  </div>
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-info"><%= verificationResult.updatedCount %></div>
+                    <small class="text-muted">DB Updated</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <% } else if (verificationResult.matchCount > 0) { %>
+        <!-- PARTIAL MATCH -->
+        <div class="card border-0 mb-4 border-start border-4 border-warning">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-1 text-center">
+                <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,193,7,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;">
+                  <i class="bi bi-exclamation-circle-fill text-warning fs-2"></i>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-warning mb-1">
+                  <i class="bi bi-exclamation-triangle me-2"></i>Partial Match Found
+                </h4>
+                <p class="text-muted mb-0">
+                  <%= verificationResult.matchCount %> of <%= verificationResult.totalCRM %> CRM record(s) matched.
+                  Matched records updated to <span class="badge bg-success">Uploaded</span>.
+                </p>
+              </div>
+              <div class="col-md-4 text-end">
+                <div class="d-flex justify-content-end gap-3">
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-primary"><%= verificationResult.matchCount %></div>
+                    <small class="text-muted">Matched</small>
+                  </div>
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-warning"><%= verificationResult.unmatchedCRM.length %></div>
+                    <small class="text-muted">Unmatched CRM</small>
+                  </div>
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-info"><%= verificationResult.updatedCount %></div>
+                    <small class="text-muted">DB Updated</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      <% } else { %>
+        <!-- NO MATCH -->
+        <div class="card border-0 mb-4 border-start border-4 border-danger">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-1 text-center">
+                <div style="width:60px;height:60px;border-radius:50%;background:rgba(220,53,69,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;">
+                  <i class="bi bi-x-circle-fill text-danger fs-2"></i>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-danger mb-1">
+                  <i class="bi bi-x-octagon me-2"></i>No Matches Found
+                </h4>
+                <p class="text-muted mb-0">None of the uploaded items matched CRM records. Please verify the data.</p>
+              </div>
+              <div class="col-md-4 text-end">
+                <div class="d-flex justify-content-end gap-3">
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-primary">0</div>
+                    <small class="text-muted">Matched</small>
+                  </div>
+                  <div class="text-center">
+                    <div class="fs-3 fw-bold text-warning"><%= verificationResult.unmatchedCRM.length %></div>
+                    <small class="text-muted">Unmatched CRM</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Matched Records Table -->
+      <% if (verificationResult.matches.length > 0) { %>
+        <div class="card glass-card-light border-0 mb-4">
+          <div class="card-header bg-transparent border-0 pt-3 px-4">
+            <h5 class="mb-0 fw-bold text-success">
+              <i class="bi bi-check2-all me-2"></i>Matched Records (<%= verificationResult.matches.length %>)
+            </h5>
+            <small class="text-muted">These CRM records matched the uploaded files and have been updated to Status = "Uploaded"</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 modern-table">
+                <thead>
+                  <tr>
+                    <th class="px-4"><i class="bi bi-hash me-1"></i>CRM ID</th>
+                    <th class="px-3"><i class="bi bi-person me-1"></i>User Name</th>
+                    <th class="px-3"><i class="bi bi-tag me-1"></i>Expense Type</th>
+                    <th class="px-3"><i class="bi bi-currency-rupee me-1"></i>Amount</th>
+                    <th class="px-3"><i class="bi bi-file-earmark me-1"></i>Matched File</th>
+                    <th class="px-3"><i class="bi bi-patch-check me-1"></i>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% verificationResult.matches.forEach(function(m) { %>
+                    <tr>
+                      <td class="px-4 fw-bold"><%= m.crmRecord.ExpenseID %></td>
+                      <td class="px-3"><%= m.crmRecord.UserName %></td>
+                      <td class="px-3"><span class="badge bg-info rounded-pill px-3"><%= m.crmRecord.ExpenseType %></span></td>
+                      <td class="px-3 fw-bold">&#8377;<%= (m.crmRecord.ExpenseAmount || 0).toFixed(2) %></td>
+                      <td class="px-3"><i class="bi bi-file-earmark-pdf text-danger me-1"></i><%= m.uploadedItem.originalName || m.uploadedItem.fileName || 'N/A' %></td>
+                      <td class="px-3"><span class="badge bg-success rounded-pill px-3"><i class="bi bi-check-lg me-1"></i>Uploaded</span></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Unmatched CRM Records -->
+      <% if (verificationResult.unmatchedCRM.length > 0) { %>
+        <div class="card glass-card-light border-0 mb-4">
+          <div class="card-header bg-transparent border-0 pt-3 px-4">
+            <h5 class="mb-0 fw-bold text-warning">
+              <i class="bi bi-exclamation-triangle me-2"></i>Unmatched CRM Records (<%= verificationResult.unmatchedCRM.length %>)
+            </h5>
+            <small class="text-muted">These CRM records did not match any uploaded file</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 modern-table">
+                <thead>
+                  <tr>
+                    <th class="px-4">CRM ID</th>
+                    <th class="px-3">User Name</th>
+                    <th class="px-3">Expense Type</th>
+                    <th class="px-3">Amount</th>
+                    <th class="px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% verificationResult.unmatchedCRM.forEach(function(r) { %>
+                    <tr>
+                      <td class="px-4 fw-bold"><%= r.ExpenseID %></td>
+                      <td class="px-3"><%= r.UserName %></td>
+                      <td class="px-3"><%= r.ExpenseType %></td>
+                      <td class="px-3">&#8377;<%= (r.ExpenseAmount || 0).toFixed(2) %></td>
+                      <td class="px-3"><span class="badge bg-secondary rounded-pill">New</span></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Unmatched Uploads -->
+      <% if (verificationResult.unmatchedUploads.length > 0) { %>
+        <div class="card glass-card-light border-0 mb-4">
+          <div class="card-header bg-transparent border-0 pt-3 px-4">
+            <h5 class="mb-0 fw-bold text-info">
+              <i class="bi bi-file-earmark-x me-2"></i>Unmatched Uploaded Items (<%= verificationResult.unmatchedUploads.length %>)
+            </h5>
+            <small class="text-muted">These uploaded items did not match any CRM record</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 modern-table">
+                <thead>
+                  <tr>
+                    <th class="px-4">File</th>
+                    <th class="px-3">Type</th>
+                    <th class="px-3">Amount</th>
+                    <th class="px-3">Vendor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% verificationResult.unmatchedUploads.forEach(function(u) { %>
+                    <tr>
+                      <td class="px-4"><i class="bi bi-file-earmark-pdf text-danger me-1"></i><%= u.originalName || u.fileName || 'N/A' %></td>
+                      <td class="px-3"><%= u.billType || u.category || 'N/A' %></td>
+                      <td class="px-3">&#8377;<%= (parseFloat(u.amount) || 0).toFixed(2) %></td>
+                      <td class="px-3"><%= u.merchantName || u.vendor || '—' %></td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+    <% } %>
+    <!-- END verification result -->
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SIDE BY SIDE COMPARISON (always shown)                            -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="row g-4 mb-4">
+      <!-- CRM Records -->
+      <div class="col-lg-6">
+        <div class="card glass-card-light border-0 h-100">
+          <div class="card-header bg-dark text-white border-0 py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-database me-2"></i>CRM Records <span class="badge bg-gradient-purple ms-2">Status = New</span></h5>
+          </div>
+          <div class="card-body p-0">
+            <% if (crmRecords.length > 0) { %>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="px-3 small">ID</th>
+                      <th class="px-3 small">User</th>
+                      <th class="px-3 small">Type</th>
+                      <th class="px-3 small">Amount</th>
+                      <th class="px-3 small">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% crmRecords.forEach(function(r) { %>
+                      <tr>
+                        <td class="px-3 fw-bold"><%= r.ExpenseID %></td>
+                        <td class="px-3 small"><%= r.UserName %></td>
+                        <td class="px-3"><span class="badge bg-info rounded-pill"><%= r.ExpenseType %></span></td>
+                        <td class="px-3 fw-bold">&#8377;<%= (r.ExpenseAmount || 0).toFixed(2) %></td>
+                        <td class="px-3 small"><%= r.UploadedDate ? new Date(r.UploadedDate).toLocaleDateString() : '—' %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            <% } else { %>
+              <div class="text-center py-5">
+                <i class="bi bi-inbox text-muted fs-1 d-block mb-2"></i>
+                <p class="text-muted mb-0">No CRM records with Status = "New"</p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uploaded Items -->
+      <div class="col-lg-6">
+        <div class="card glass-card-light border-0 h-100">
+          <div class="card-header bg-dark text-white border-0 py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-file-earmark-pdf me-2"></i>Uploaded PDF Data <span class="badge bg-gradient-amber ms-2">Extracted</span></h5>
+          </div>
+          <div class="card-body p-0">
+            <% if (uploadedItems.length > 0) { %>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="px-3 small">File</th>
+                      <th class="px-3 small">Type</th>
+                      <th class="px-3 small">Amount</th>
+                      <th class="px-3 small">Vendor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% uploadedItems.forEach(function(u) { %>
+                      <tr>
+                        <td class="px-3 small"><i class="bi bi-file-earmark-pdf text-danger me-1"></i><%= u.originalName || u.fileName || 'N/A' %></td>
+                        <td class="px-3"><span class="badge bg-warning text-dark rounded-pill"><%= u.billType || u.category || 'N/A' %></span></td>
+                        <td class="px-3 fw-bold">&#8377;<%= (parseFloat(u.amount) || 0).toFixed(2) %></td>
+                        <td class="px-3 small"><%= u.merchantName || u.vendor || '—' %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            <% } else { %>
+              <div class="text-center py-5">
+                <i class="bi bi-cloud-upload text-muted fs-1 d-block mb-2"></i>
+                <p class="text-muted mb-0">No uploaded data yet. <a href="/upload">Upload receipts</a> first.</p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verify Button -->
+    <div class="text-center mb-4">
+      <% if (uploadedItems.length > 0 && crmRecords.length > 0) { %>
+        <form action="/crm-verify/match" method="POST">
+          <button type="submit" class="btn btn-gradient-primary btn-lg px-5 rounded-pill shadow">
+            <i class="bi bi-shield-check me-2"></i>Verify &amp; Match CRM Data
+          </button>
+        </form>
+        <p class="text-muted small mt-2">Matches on: <strong>User Name</strong>, <strong>Expense Type</strong>, and <strong>Expense Amount</strong></p>
+      <% } else { %>
+        <button class="btn btn-gradient-primary btn-lg px-5 rounded-pill shadow disabled" disabled>
+          <i class="bi bi-shield-check me-2"></i>Verify &amp; Match CRM Data
+        </button>
+        <p class="text-muted small mt-2">
+          <% if (crmRecords.length === 0) { %>
+            No CRM records with Status = "New" found.
+          <% } else { %>
+            Upload receipts first to enable verification.
+          <% } %>
+        </p>
+      <% } %>
+    </div>
+
+    <!-- How It Works -->
+    <div class="card glass-card-light border-0">
+      <div class="card-body p-4">
+        <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2 text-primary"></i>How CRM Verification Works</h6>
+        <div class="row g-3">
+          <div class="col-md-3 text-center">
+            <div style="width:50px;height:50px;border-radius:50%;background:rgba(102,126,234,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;" class="mb-2">
+              <i class="bi bi-database text-primary fs-5"></i>
+            </div>
+            <strong class="small d-block">1. Fetch CRM</strong>
+            <small class="text-muted">Reads "New" records from dbo.CRM</small>
+          </div>
+          <div class="col-md-3 text-center">
+            <div style="width:50px;height:50px;border-radius:50%;background:rgba(240,147,251,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;" class="mb-2">
+              <i class="bi bi-arrows-angle-contract text-info fs-5"></i>
+            </div>
+            <strong class="small d-block">2. Match Data</strong>
+            <small class="text-muted">User, Type &amp; Amount comparison</small>
+          </div>
+          <div class="col-md-3 text-center">
+            <div style="width:50px;height:50px;border-radius:50%;background:rgba(67,233,123,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;" class="mb-2">
+              <i class="bi bi-check2-circle text-success fs-5"></i>
+            </div>
+            <strong class="small d-block">3. Show Result</strong>
+            <small class="text-muted">Display match/mismatch details</small>
+          </div>
+          <div class="col-md-3 text-center">
+            <div style="width:50px;height:50px;border-radius:50%;background:rgba(255,193,7,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;" class="mb-2">
+              <i class="bi bi-arrow-repeat text-warning fs-5"></i>
+            </div>
+            <strong class="small d-block">4. Update DB</strong>
+            <small class="text-muted">Set Status = "Uploaded" + ModifiedDate</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
